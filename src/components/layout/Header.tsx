@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Menu, ShoppingBag, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
+import { useCart } from '../../context/cartStore'
 import MobileMenu from '../navigation/MobileMenu'
 
 const links = [
@@ -10,8 +11,9 @@ const links = [
   { to: '/contact', label: 'Kontak' },
 ]
 
-function Header({ cartCount = 0 }: { cartCount?: number }) {
+function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { count: cartCount } = useCart()
 
   return (
     <header className="border-b border-border bg-cream">

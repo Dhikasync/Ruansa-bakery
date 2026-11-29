@@ -1,4 +1,8 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import Button from '../components/ui/Button'
+import QuantityControl from '../components/ui/QuantityControl'
+import { useCart } from '../context/cartStore'
 import { formatRupiah } from '../lib/format'
 import { usePageMeta } from '../lib/pageMeta'
 import { products } from '../data/products'
@@ -6,6 +10,8 @@ import { CATEGORY_LABELS } from '../types'
 
 function ProductPage() {
   const { slug } = useParams<{ slug: string }>()
+  const [quantity, setQuantity] = useState(1)
+  const { addItem } = useCart()
   const product = products.find((item) => item.slug === slug)
 
   usePageMeta(
@@ -46,7 +52,17 @@ function ProductPage() {
         <p className="text-2xl font-semibold text-brown">{formatRupiah(product.price)}</p>
         <p className="text-base text-muted">{product.description}</p>
         {product.details && <p className="text-sm text-muted">{product.details}</p>}
-        <Link to="/menu" className="mt-2 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-brown hover:underline">
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <QuantityControl value={quantity} label={product.name} onChange={setQuantity} />
+          <Button
+            disabled={!available}
+            onClick={() => addItem(product.id, quantity)}
+            className="px-6"
+          >
+            Tambah ke keranjang
+          </Button>
+        </div>
+        <Link to="/menu" className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-brown hover:underline">
           Kembali ke menu
         </Link>
       </div>

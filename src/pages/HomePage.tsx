@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ProductGrid from '../components/products/ProductGrid'
+import { useCart } from '../context/cartStore'
 import { products } from '../data/products'
 import { usePageMeta } from '../lib/pageMeta'
 import { CATEGORY_LABELS, type Category } from '../types'
@@ -7,6 +8,7 @@ import { CATEGORY_LABELS, type Category } from '../types'
 const categories = Object.keys(CATEGORY_LABELS) as Category[]
 
 function HomePage() {
+  const { addItem } = useCart()
   usePageMeta('Ruansa — Hangatnya Roti, Dekatnya Cerita', 'Roti, pastry, kue, dan minuman hangat untuk setiap hari di Ruansa.')
 
   const featured = products.filter((product) => product.featured)
@@ -57,7 +59,7 @@ function HomePage() {
           </Link>
         </div>
         <div className="mt-6">
-          <ProductGrid products={featured} />
+          <ProductGrid products={featured} onAdd={(product) => addItem(product.id)} />
         </div>
       </section>
 

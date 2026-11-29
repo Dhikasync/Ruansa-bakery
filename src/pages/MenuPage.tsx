@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import ProductGrid from '../components/products/ProductGrid'
 import Button from '../components/ui/Button'
+import { useCart } from '../context/cartStore'
 import { products } from '../data/products'
 import { usePageMeta } from '../lib/pageMeta'
 import { CATEGORY_LABELS, type Category } from '../types'
@@ -8,6 +9,7 @@ import { CATEGORY_LABELS, type Category } from '../types'
 const categories = Object.keys(CATEGORY_LABELS) as Category[]
 
 function MenuPage() {
+  const { addItem } = useCart()
   usePageMeta('Menu — Ruansa', 'Pilihan roti, pastry, kue, dan minuman di Ruansa.')
 
   const [searchParams, setSearchParams] = useSearchParams()
@@ -57,7 +59,7 @@ function MenuPage() {
           </Button>
         </div>
       ) : (
-        <ProductGrid products={visibleProducts} />
+        <ProductGrid products={visibleProducts} onAdd={(product) => addItem(product.id)} />
       )}
     </section>
   )
