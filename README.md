@@ -1,32 +1,59 @@
-# React + TypeScript + Vite
+# Ruansa — Demo Toko Roti
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Situs toko roti demo untuk portofolio. **Demo project**: seluruh nama, alamat,
+jam buka, nomor telepon, dan harga adalah data contoh, bukan bisnis nyata.
 
-Currently, two official plugins are available:
+Tagline: *Hangatnya Roti, Dekatnya Cerita.*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Yang bisa dilakukan
 
-## React Compiler
+- Menjelajahi katalog produk (roti, pastry, kue, minuman).
+- Memfilter menu berdasarkan kategori lewat URL, misalnya
+  `/menu?kategori=pastry`.
+- Melihat detail produk dan menambahkannya ke keranjang.
+- Mengubah jumlah produk, menghapus item, dan mengosongkan keranjang.
+- Mempersiapkan pesanan dalam format teks dan membukanya di WhatsApp.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Ini **bukan** sistem pemesanan sungguhan. Tidak ada pembayaran, backend,
+database, atau konfirmasi otomatis. Pesanan dianggap dikonfirmasi hanya
+setelah penjual membalas pesanan WhatsApp.
 
-## Expanding the Oxlint configuration
+## Placeholder yang harus diganti
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+| Item | Lokasi | Catatan |
+| --- | --- | --- |
+| Nomor WhatsApp | `src/lib/whatsapp.ts` (`WHATSAPP_NUMBER`) | Format internasional tanpa `+` atau nol depan (`62...`) |
+| Nama, alamat, jam buka | `src/components/layout/Footer.tsx`, `src/pages/ContactPage.tsx` | Data fiktif |
+| Harga produk | `src/data/products.ts` | Data contoh |
+| Judul dan meta | `index.html`, tiap file di `src/pages/` | Sesuaikan bila dipakai sungguhan |
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Menjalankan proyek
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Skrip lain:
+
+```bash
+npm run build   # tsc -b && vite build
+npm run lint    # oxlint
+npm run preview # preview hasil build
+```
+
+Deploy statis ke Netlify: build command `npm run build`, publish directory
+`dist`. File `public/_redirects` menangani akses langsung ke rute seperti
+`/menu/croissant-butter`.
+
+## Stack
+
+React 19, Vite 8, TypeScript, Tailwind CSS v4 (`@tailwindcss/vite`),
+React Router, Lucide React, Fontsource (DM Serif Display + Plus Jakarta Sans).
+Semua token warna, tipografi, dan spacing didefinisikan di
+`src/index.css` melalui `@theme`.
+
+## Kredit gambar
+
+Gambar produk dan lifestyle akan ditambahkan pada tahap aset. Setiap sumber
+free-license akan dicantumkan di sini bersama tautan dan nama penciptanya.

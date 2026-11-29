@@ -6,6 +6,7 @@ import { useCart } from '../context/cartStore'
 import { products } from '../data/products'
 import { formatRupiah } from '../lib/format'
 import { usePageMeta } from '../lib/pageMeta'
+import { buildWhatsAppUrl } from '../lib/whatsapp'
 import type { OrderDetails } from '../types'
 
 function CartPage() {
@@ -13,6 +14,7 @@ function CartPage() {
 
   const { items, removeItem, setQuantity, clearCart, count, subtotal } = useCart()
   const [details, setDetails] = useState<OrderDetails>({})
+  const [orderPrepared, setOrderPrepared] = useState(false)
   const productById = new Map(products.map((product) => [product.id, product]))
 
   const handleQuantity = (productId: string, name: string, next: number) => {
@@ -25,6 +27,14 @@ function CartPage() {
 
   const handleClear = () => {
     if (window.confirm('Kosongkan seluruh keranjang?')) clearCart()
+  }
+
+  const handleOrder = () => {
+    if (items.length === 0) return
+    const url = buildWhatsAppUrl(items, details)
+    if (!url) return
+    window.open(url, '_blank', 'noopener,noreferrer')
+    setOrderPrepared(true)
   }
 
   return (
@@ -110,7 +120,15 @@ function CartPage() {
               <p className="text-sm text-muted">
                 Belum termasuk ongkir. Total akhir dikonfirmasi lewat WhatsApp.
               </p>
-              <Button disabled={items.length === 0}>Pesan via WhatsApp</Button>
+              <Button disabled={items.length === 0} onClick={handleOrder}>
+                Pesan via WhatsApp
+              </Button>
+              {orderPrepared && (
+                <p className="rounded-xl bg-success-bg px-4 py-3 text-sm text-success" role="status">
+                  Pesan siap dikirim. Periksa dan kirim lewat WhatsApp. Pesanan dikonfirmasi
+                  setelah penjual membalas.
+                </p>
+              )}
               <Button variant="text" onClick={handleClear}>
                 Kosongkan keranjang
               </Button>
