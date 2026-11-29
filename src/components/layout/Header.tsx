@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Menu, ShoppingBag, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 import { useCart } from '../../context/cartStore'
@@ -13,6 +13,7 @@ const links = [
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { count: cartCount } = useCart()
 
   return (
@@ -58,6 +59,7 @@ function Header() {
           </Link>
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={menuOpen}
@@ -70,7 +72,11 @@ function Header() {
         </div>
       </div>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        buttonRef={menuButtonRef}
+      />
     </header>
   )
 }

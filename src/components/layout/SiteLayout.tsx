@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 import { useCart } from '../../context/cartStore'
 import Footer from './Footer'
 import Header from './Header'
@@ -7,6 +8,11 @@ import SkipLink from './SkipLink'
 
 function SiteLayout({ children }: { children: ReactNode }) {
   const { announcement } = useCart()
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="flex min-h-screen flex-col bg-cream">

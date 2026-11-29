@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 import { NavLink } from 'react-router-dom'
 
 const links = [
@@ -11,9 +11,10 @@ const links = [
 type MobileMenuProps = {
   open: boolean
   onClose: () => void
+  buttonRef: RefObject<HTMLButtonElement | null>
 }
 
-function MobileMenu({ open, onClose }: MobileMenuProps) {
+function MobileMenu({ open, onClose, buttonRef }: MobileMenuProps) {
   const navRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -22,11 +23,14 @@ function MobileMenu({ open, onClose }: MobileMenuProps) {
     navRef.current?.querySelector<HTMLAnchorElement>('a')?.focus()
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        onClose()
+        buttonRef.current?.focus()
+      }
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [open, onClose])
+  }, [open, onClose, buttonRef])
 
   return (
     <nav
