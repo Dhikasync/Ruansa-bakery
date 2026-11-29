@@ -18,7 +18,7 @@ function Header() {
   return (
     <header className="border-b border-border bg-cream">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:px-12">
-        <Link to="/" className="font-display text-2xl text-brown">
+        <Link to="/" className="inline-flex min-h-11 items-center font-display text-2xl text-brown">
           Ruansa
         </Link>
 

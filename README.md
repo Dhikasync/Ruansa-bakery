@@ -55,5 +55,25 @@ Semua token warna, tipografi, dan spacing didefinisikan di
 
 ## Kredit gambar
 
-Gambar produk dan lifestyle akan ditambahkan pada tahap aset. Setiap sumber
-free-license akan dicantumkan di sini bersama tautan dan nama penciptanya.
+Seluruh gambar berasal dari [Unsplash](https://unsplash.com/license) (free
+license), diunduh dalam format WebP dan disimpan di `public/images/`.
+Kredit berupa ID foto Unsplash:
+
+| File | ID foto |
+| --- | --- |
+| `roti-tawar-susu.webp` | `photo-1509440159596-0249088772ff` |
+| `roti-tawar-gandum.webp` | `photo-1549931319-a545dcf3bc73` |
+| `roti-sobek-cokelat.webp` | `photo-1606313564200-e75d5e30476c` |
+| `sourdough-loaf.webp` | `photo-1534620808146-d33bb39128b2` |
+| `croissant-butter.webp` | `photo-1623334044303-241021148842` |
+| `pain-au-chocolat.webp` | `photo-1555507036-ab1f4038808a` |
+| `danish-apel-kayu-manis.webp` | `photo-1509365465985-25d11c17e812` |
+| `roti-abon-pedas.webp` | `photo-1612203985729-70726954388c` |
+| `banana-cake-potong.webp` | `photo-1565958011703-44f9829ba187` |
+| `brownies-panggang.webp` | `photo-1597318181409-cf64d0b5d8a2` |
+| `bolu-pandan-mini.webp` | `photo-1519869325930-281384150729` |
+| `chiffon-pandan-utuh.webp` | `photo-1578985545062-69928b1d9587` |
+| `es-kopi-susu-gula-aren.webp` | `photo-1461023058943-07fcbe16d735` |
+| `teh-melati-dingin.webp` | `photo-1544787219-7f47ccb76574` |
+| `cokelat-panas.webp` | `photo-1542990253-0d0f5be5f0ed` |
+| `hero-bakery.webp` | `photo-1608198093002-ad4e005484ec` |

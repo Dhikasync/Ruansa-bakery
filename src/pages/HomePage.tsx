@@ -15,20 +15,30 @@ function HomePage() {
 
   return (
     <div className="flex flex-col gap-16 py-6 md:gap-24">
-      <section className="flex min-h-[55vh] flex-col justify-center gap-4">
-        <p className="text-sm font-semibold text-brown">Toko roti demo</p>
-        <h1 className="font-display text-4xl leading-tight text-dark md:text-5xl">
-          Hangatnya Roti, Dekatnya Cerita.
-        </h1>
-        <p className="max-w-xl text-base text-muted">
-          Sajian segar untuk sarapan, camilan, dan momen berbagi.
-        </p>
-        <Link
-          to="/menu"
-          className="inline-flex min-h-11 w-fit items-center rounded-xl bg-brown px-5 text-base font-semibold text-white transition-colors duration-150 hover:bg-brown-dark"
-        >
-          Lihat Menu
-        </Link>
+      <section className="grid items-center gap-8 md:grid-cols-2">
+        <div className="flex flex-col gap-4">
+          <p className="text-sm font-semibold text-brown">Toko roti demo</p>
+          <h1 className="font-display text-4xl leading-tight text-dark md:text-5xl">
+            Hangatnya Roti, Dekatnya Cerita.
+          </h1>
+          <p className="max-w-xl text-base text-muted">
+            Sajian segar untuk sarapan, camilan, dan momen berbagi.
+          </p>
+          <Link
+            to="/menu"
+            className="inline-flex min-h-11 w-fit items-center rounded-xl bg-brown px-5 text-base font-semibold text-white transition-colors duration-150 hover:bg-brown-dark"
+          >
+            Lihat Menu
+          </Link>
+        </div>
+        <img
+          src="/images/hero-bakery.webp"
+          alt="Ragam roti dan pastry yang ditata di etalase toko roti"
+          width={800}
+          height={1000}
+          loading="eager"
+          className="aspect-[4/5] w-full rounded-2xl object-cover md:aspect-[3/2]"
+        />
       </section>
 
       <section aria-labelledby="kategori-heading">

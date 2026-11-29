@@ -10,7 +10,7 @@ export const products: Product[] = [
     price: 28000,
     category: 'bread',
     image: '/images/roti-tawar-susu.webp',
-    imageAlt: 'Tumpukan roti tawar susu yang baru dipanggang',
+    imageAlt: 'Roti berbiji dengan taburan tepung di atas meja',
     featured: true,
   },
   {
@@ -45,7 +45,7 @@ export const products: Product[] = [
     price: 45000,
     category: 'bread',
     image: '/images/sourdough-loaf.webp',
-    imageAlt: 'Roti sourdough bulat dengan kulit renyah',
+    imageAlt: 'Irisan roti gandum dengan taburan tepung',
     featured: true,
   },
   {
@@ -57,7 +57,7 @@ export const products: Product[] = [
     price: 18000,
     category: 'pastry',
     image: '/images/croissant-butter.webp',
-    imageAlt: 'Croissant mentega berlapis di atas nampan kayu',
+    imageAlt: 'Croissant berlapis yang baru dipanggang di atas kertas roti',
     featured: true,
   },
   {
@@ -69,7 +69,7 @@ export const products: Product[] = [
     price: 22000,
     category: 'pastry',
     image: '/images/pain-au-chocolat.webp',
-    imageAlt: 'Pain au chocolat dengan cokelat yang terlihat di tengah',
+    imageAlt: 'Croissant dengan taburan gula halus',
   },
   {
     id: 'p07',
@@ -80,7 +80,7 @@ export const products: Product[] = [
     price: 24000,
     category: 'pastry',
     image: '/images/danish-apel-kayu-manis.webp',
-    imageAlt: 'Pastry danish dengan irisan apel dan kayu manis',
+    imageAlt: 'Gulungan pastry kayu manis dengan taburan gula',
   },
   {
     id: 'p08',
@@ -103,7 +103,7 @@ export const products: Product[] = [
     price: 20000,
     category: 'cake',
     image: '/images/banana-cake-potong.webp',
-    imageAlt: 'Potongan kue pisang dengan taburan kacang',
+    imageAlt: 'Potongan kue lapis dengan buah beri di atasnya',
   },
   {
     id: 'p10',
@@ -126,7 +126,7 @@ export const products: Product[] = [
     price: 12000,
     category: 'cake',
     image: '/images/bolu-pandan-mini.webp',
-    imageAlt: 'Bolu pandan mini berwarna hijau di atas loyang',
+    imageAlt: 'Kue mini dengan krim putih dan taburan warna-warni',
   },
   {
     id: 'p12',
@@ -137,7 +137,7 @@ export const products: Product[] = [
     price: 55000,
     category: 'cake',
     image: '/images/chiffon-pandan-utuh.webp',
-    imageAlt: 'Kue chiffon pandan utuh dengan tekstur lembut',
+    imageAlt: 'Kue utuh berlapis cokelat di atas tatakan',
   },
   {
     id: 'p13',
@@ -171,6 +171,6 @@ export const products: Product[] = [
     price: 20000,
     category: 'drink',
     image: '/images/cokelat-panas.webp',
-    imageAlt: 'Cangkir cokelat panas dengan busa di atasnya',
+    imageAlt: 'Cokelat panas sedang dituang ke dalam cangkir',
   },
 ]
