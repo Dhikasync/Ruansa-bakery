@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource/dm-serif-display/400.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+
+@theme {
+  --color-cream: #F5F0E7;
+  --color-beige: #E5D5C1;
+  --color-toast: #B98256;
+  --color-brown: #79543C;
+  --color-brown-dark: #664630;
+  --color-dark: #302B27;
+  --color-white: #FFFFFF;
+  --color-muted: #5F574F;
+  --color-border: #E4DBD0;
+  --color-border-strong: #8C7F72;
+
+  --color-success: #2E6B3E;
+  --color-success-bg: #E6F1E8;
+  --color-error: #B3261E;
+  --color-error-bg: #FBE9E7;
+  --color-warning: #8A5A00;
+  --color-warning-bg: #FBF0D9;
+
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+
+  --breakpoint-xs: 380px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-dark);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
