@@ -1,16 +1,55 @@
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { formatRupiah } from '../lib/format'
 import { usePageMeta } from '../lib/pageMeta'
+import { products } from '../data/products'
+import { CATEGORY_LABELS } from '../types'
 
 function ProductPage() {
-  usePageMeta('Detail Produk — Ruansa', 'Detail produk Ruansa.')
+  const { slug } = useParams<{ slug: string }>()
+  const product = products.find((item) => item.slug === slug)
+
+  usePageMeta(
+    product ? `${product.name} — Ruansa` : 'Produk tidak ditemukan — Ruansa',
+    product ? product.description : 'Produk yang kamu cari tidak tersedia.',
+  )
+
+  if (!product) {
+    return (
+      <section className="flex min-h-[50vh] flex-col justify-center gap-4">
+        <h1 className="font-display text-3xl text-dark md:text-4xl">Produk tidak ditemukan</h1>
+        <p className="text-muted">Maaf, produk ini tidak ada di menu kami.</p>
+        <Link to="/menu" className="inline-flex min-h-11 w-fit items-center text-brown hover:underline">
+          Kembali ke menu
+        </Link>
+      </section>
+    )
+  }
+
+  const available = product.available !== false
 
   return (
-    <section>
-      <h1 className="font-display text-3xl text-dark md:text-4xl">Detail Produk</h1>
-      <p className="mt-2 text-muted">Detail produk akan ditampilkan di sini.</p>
-      <Link to="/menu" className="mt-4 inline-flex min-h-11 items-center text-brown hover:underline">
-        Kembali ke menu
-      </Link>
+    <section className="grid gap-8 md:grid-cols-2">
+      <img
+        src={product.image}
+        alt={product.imageAlt}
+        width={400}
+        height={500}
+        className="aspect-[4/5] w-full rounded-2xl object-cover"
+      />
+
+      <div className="flex flex-col gap-4">
+        <p className="text-sm font-semibold text-brown">{CATEGORY_LABELS[product.category]}</p>
+        <h1 className="font-display text-3xl text-dark md:text-4xl">{product.name}</h1>
+        {!available && (
+          <p className="w-fit rounded-lg bg-error-bg px-2 py-1 text-sm font-semibold text-error">Habis</p>
+        )}
+        <p className="text-2xl font-semibold text-brown">{formatRupiah(product.price)}</p>
+        <p className="text-base text-muted">{product.description}</p>
+        {product.details && <p className="text-sm text-muted">{product.details}</p>}
+        <Link to="/menu" className="mt-2 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-brown hover:underline">
+          Kembali ke menu
+        </Link>
+      </div>
     </section>
   )
 }

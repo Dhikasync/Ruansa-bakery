@@ -1,3 +1,5 @@
+import ProductGrid from '../components/products/ProductGrid'
+import { products } from '../data/products'
 import { usePageMeta } from '../lib/pageMeta'
 
 function MenuPage() {
@@ -6,7 +8,8 @@ function MenuPage() {
   return (
     <section>
       <h1 className="font-display text-3xl text-dark md:text-4xl">Menu</h1>
-      <p className="mt-2 text-muted">Daftar produk akan ditampilkan di sini.</p>
+      <p className="mt-2 mb-6 text-muted">Semua sajian segar kami, siap untuk kamu pilih.</p>
+      <ProductGrid products={products} />
     </section>
   )
 }
