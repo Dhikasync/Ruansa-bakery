@@ -53,6 +53,15 @@ React Router, Lucide React, Fontsource (DM Serif Display + Plus Jakarta Sans).
 Semua token warna, tipografi, dan spacing didefinisikan di
 `src/index.css` melalui `@theme`.
 
+## Aset logo
+
+File logo sumber ada di `public/images/` (`Logo 1`, `Logo 2`, `Logo 3`, dan
+`logo 4 ruansa`). Untuk tampilan, digunakan turunan yang sudah di-crop agar
+tidak terkubur padding:
+
+- `logo-header.png` — dari `Logo 3 ruansa.png`, dipakai di header.
+- `logo-icon.png` — dari `logo 4 ruansa.png`, dipakai sebagai favicon 64×64.
+
 ## Kredit gambar
 
 Seluruh gambar berasal dari [Unsplash](https://unsplash.com/license) (free

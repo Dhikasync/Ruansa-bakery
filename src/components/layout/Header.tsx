@@ -19,8 +19,14 @@ function Header() {
   return (
     <header className="border-b border-border bg-cream">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:px-12">
-        <Link to="/" className="inline-flex min-h-11 items-center font-display text-2xl text-brown">
-          Ruansa
+        <Link to="/" className="inline-flex min-h-11 items-center">
+          <img
+            src="/images/logo-header.png"
+            alt="Ruansa"
+            width={288}
+            height={184}
+            className="h-11 w-auto"
+          />
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden md:block">
