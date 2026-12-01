@@ -22,7 +22,7 @@ function ProductPage() {
 
   if (!product) {
     return (
-      <section className="flex min-h-[50vh] flex-col justify-center gap-4">
+      <section data-reveal className="flex min-h-[50vh] flex-col justify-center gap-4">
         <h1 className="font-display text-3xl text-dark md:text-4xl">Produk tidak ditemukan</h1>
         <p className="text-muted">Maaf, produk ini tidak ada di menu kami.</p>
         <Link to="/menu" className="inline-flex min-h-11 w-fit items-center text-brown hover:underline">
@@ -39,7 +39,7 @@ function ProductPage() {
 
   return (
     <div className="flex flex-col gap-12">
-      <section className="grid gap-8 md:grid-cols-2">
+      <section data-reveal className="grid gap-8 md:grid-cols-2">
         <img
           src={product.image}
           alt={product.imageAlt}
@@ -74,7 +74,7 @@ function ProductPage() {
       </section>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading">
+        <section data-reveal aria-labelledby="related-heading">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="related-heading" className="font-display text-2xl text-dark md:text-3xl">
               Produk serupa

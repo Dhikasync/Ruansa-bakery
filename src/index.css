@@ -40,6 +40,63 @@
   }
 }
 
+/* Scroll reveal — elements marked with data-reveal start slightly lower and
+   fade in when SiteLayout observes them entering the viewport. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal]:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+[data-reveal]:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+[data-reveal]:nth-child(4) {
+  transition-delay: 210ms;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 220ms ease-out both;
+}
+
+.animate-toast-in {
+  animation: toast-in 280ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

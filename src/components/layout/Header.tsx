@@ -19,7 +19,7 @@ function Header() {
   return (
     <header className="border-b border-border bg-cream">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:px-12">
-        <Link to="/" className="inline-flex min-h-11 items-center">
+        <Link to="/" className="inline-flex min-h-11 items-center transition-opacity duration-150 hover:opacity-80">
           <img
             src="/images/logo-header.png"
             alt="Ruansa"
@@ -37,7 +37,7 @@ function Header() {
                   to={to}
                   end={end}
                   className={({ isActive }) =>
-                    `flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150 ${
+                    `flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5 ${
                       isActive ? 'bg-brown text-white' : 'text-dark hover:bg-beige'
                     }`
                   }
@@ -52,7 +52,7 @@ function Header() {
         <div className="flex items-center gap-1">
           <Link
             to="/cart"
-            className="relative flex h-11 min-w-11 items-center justify-center rounded-lg px-2 text-dark transition-colors duration-150 hover:bg-beige"
+            className="relative flex h-11 min-w-11 items-center justify-center rounded-lg px-2 text-dark transition-all duration-150 hover:-translate-y-0.5 hover:bg-beige"
             aria-label={`Keranjang, ${cartCount} item`}
           >
             <ShoppingBag size={22} aria-hidden="true" />
@@ -71,7 +71,7 @@ function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((value) => !value)}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-dark transition-colors duration-150 hover:bg-beige md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-dark transition-all duration-150 hover:-translate-y-0.5 hover:bg-beige md:hidden"
           >
             {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>

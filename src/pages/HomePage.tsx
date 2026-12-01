@@ -70,7 +70,7 @@ function HomePage() {
 
   return (
     <div className="flex flex-col gap-14 py-6 md:gap-20">
-      <section className="grid items-center gap-8 md:grid-cols-2">
+      <section data-reveal className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex flex-col gap-4">
           <p className="text-sm font-semibold text-brown">Toko roti demo</p>
           <h1 className="font-display text-4xl leading-tight text-dark md:text-5xl">
@@ -96,7 +96,7 @@ function HomePage() {
         />
       </section>
 
-      <section aria-labelledby="kategori-heading">
+      <section data-reveal aria-labelledby="kategori-heading">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <h2 id="kategori-heading" className="font-display text-2xl text-dark md:text-3xl">
             Pilih sesuai selera
@@ -112,7 +112,7 @@ function HomePage() {
           {categories.map((category) => {
             const count = products.filter((product) => product.category === category).length
             return (
-              <li key={category}>
+              <li data-reveal key={category}>
                 <Link
                   to={`/menu?kategori=${category}`}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-150 hover:shadow-md"
@@ -123,7 +123,7 @@ function HomePage() {
                     width={400}
                     height={300}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                   />
                   <div className="flex min-h-11 flex-1 items-center justify-between gap-2 p-3">
                     <span className="font-medium text-dark group-hover:text-brown">
@@ -141,13 +141,13 @@ function HomePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="alasan-heading">
+      <section data-reveal aria-labelledby="alasan-heading">
         <h2 id="alasan-heading" className="font-display text-2xl text-dark md:text-3xl">
           Kenapa memilih Ruansa
         </h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {reasons.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="rounded-2xl bg-white p-6 shadow-sm">
+            <li data-reveal key={title} className="rounded-2xl bg-white p-6 shadow-sm">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-beige text-brown">
                 <Icon size={22} aria-hidden="true" />
               </span>
@@ -158,7 +158,7 @@ function HomePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="best-seller-heading">
+      <section data-reveal aria-labelledby="best-seller-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="best-seller-heading" className="font-display text-2xl text-dark md:text-3xl">
             Paling disukai
@@ -175,7 +175,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section
+      <section data-reveal
         className="grid items-center gap-8 rounded-2xl bg-beige p-6 md:grid-cols-2 md:p-10"
         aria-labelledby="cerita-heading"
       >
@@ -205,13 +205,13 @@ function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="langkah-heading">
+      <section data-reveal aria-labelledby="langkah-heading">
         <h2 id="langkah-heading" className="font-display text-2xl text-dark md:text-3xl">
           Cara pesan di Ruansa
         </h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, index) => (
-            <li key={title} className="rounded-2xl bg-white p-6 shadow-sm">
+            <li data-reveal key={title} className="rounded-2xl bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between">
                 <span className="font-display text-2xl text-brown">0{index + 1}</span>
                 <Icon size={22} className="text-brown" aria-hidden="true" />
@@ -223,7 +223,7 @@ function HomePage() {
         </ol>
       </section>
 
-      <section
+      <section data-reveal
         className="grid overflow-hidden rounded-3xl bg-brown md:grid-cols-2"
         aria-labelledby="pesan-heading"
       >

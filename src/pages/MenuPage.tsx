@@ -29,7 +29,7 @@ function MenuPage() {
 
   return (
     <div className="flex flex-col gap-10">
-      <section className="grid items-center gap-6 overflow-hidden rounded-3xl bg-beige md:grid-cols-2">
+      <section data-reveal className="grid items-center gap-6 overflow-hidden rounded-3xl bg-beige md:grid-cols-2">
         <div className="flex flex-col gap-3 p-6 md:p-10">
           <p className="text-sm font-semibold text-brown">Menu Ruansa</p>
           <h1 className="font-display text-3xl leading-tight text-dark md:text-4xl">
@@ -53,7 +53,7 @@ function MenuPage() {
         />
       </section>
 
-      <section aria-labelledby="daftar-menu-heading">
+      <section data-reveal aria-labelledby="daftar-menu-heading">
         <h2 id="daftar-menu-heading" className="sr-only">
           Daftar menu
         </h2>

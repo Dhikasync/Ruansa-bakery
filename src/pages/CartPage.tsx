@@ -38,7 +38,7 @@ function CartPage() {
   }
 
   return (
-    <section className="flex flex-col gap-6">
+    <section data-reveal className="flex flex-col gap-6">
       <h1 className="font-display text-3xl text-dark md:text-4xl">Keranjang</h1>
 
       {items.length === 0 ? (
@@ -55,7 +55,7 @@ function CartPage() {
               const product = productById.get(item.productId)
               if (!product) return null
               return (
-                <li key={item.productId} className="flex flex-wrap items-center gap-4 rounded-2xl bg-white p-4">
+                <li data-reveal key={item.productId} className="flex flex-wrap items-center gap-4 rounded-2xl bg-white p-4">
                   <img
                     src={product.image}
                     alt={product.imageAlt}

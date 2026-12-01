@@ -38,7 +38,7 @@ function MobileMenu({ open, onClose, buttonRef }: MobileMenuProps) {
       ref={navRef}
       aria-label="Navigasi utama"
       hidden={!open}
-      className="border-border bg-white px-5 pt-2 pb-6 md:hidden"
+      className="animate-slide-down border-border bg-white px-5 pt-2 pb-6 md:hidden"
     >
       <ul className="flex flex-col gap-1">
         {links.map(({ to, label, end }) => (
@@ -48,7 +48,7 @@ function MobileMenu({ open, onClose, buttonRef }: MobileMenuProps) {
               end={end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex min-h-11 items-center rounded-lg px-3 text-base font-medium transition-colors duration-150 ${
+                `flex min-h-11 items-center rounded-lg px-3 text-base font-medium transition-all duration-150 hover:-translate-y-0.5 ${
                   isActive ? 'bg-brown text-white' : 'text-dark hover:bg-beige'
                 }`
               }

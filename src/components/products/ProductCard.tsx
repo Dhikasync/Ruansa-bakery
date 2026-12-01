@@ -21,13 +21,13 @@ function ProductCard({ product, variant = 'standard', onAdd }: ProductCardProps)
       width={400}
       height={500}
       loading="lazy"
-      className="aspect-[4/5] w-full rounded-xl object-cover"
+      className="aspect-[4/5] w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-[1.04]"
     />
   )
 
   return (
-    <article className="flex h-full flex-col gap-3 rounded-2xl bg-white p-3 shadow-sm">
-      <Link to={`/menu/${product.slug}`} className="block rounded-xl">
+    <article className="flex h-full flex-col gap-3 rounded-2xl bg-white p-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+      <Link to={`/menu/${product.slug}`} className="group block overflow-hidden rounded-xl">
         {image}
       </Link>
 

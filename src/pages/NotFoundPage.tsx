@@ -5,7 +5,7 @@ function NotFoundPage() {
   usePageMeta('Halaman tidak ditemukan — Ruansa', 'Halaman yang kamu cari tidak tersedia.')
 
   return (
-    <section className="flex min-h-[50vh] flex-col justify-center gap-4">
+    <section data-reveal className="flex min-h-[50vh] flex-col justify-center gap-4">
       <h1 className="font-display text-3xl text-dark md:text-4xl">Halaman tidak ditemukan</h1>
       <p className="text-muted">Yah, halaman ini tidak ada. Mau kembali ke mana?</p>
       <div className="flex flex-wrap gap-4">

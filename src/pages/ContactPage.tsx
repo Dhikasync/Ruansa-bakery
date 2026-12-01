@@ -33,7 +33,7 @@ function ContactPage() {
 
   return (
     <div className="flex flex-col gap-12">
-      <section className="grid items-center gap-8 md:grid-cols-2">
+      <section data-reveal className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex flex-col gap-4">
           <p className="text-sm font-semibold text-brown">Hubungi kami</p>
           <h1 className="font-display text-3xl leading-tight text-dark md:text-4xl">
@@ -67,7 +67,7 @@ function ContactPage() {
         />
       </section>
 
-      <section aria-labelledby="informasi-heading">
+      <section data-reveal aria-labelledby="informasi-heading">
         <h2 id="informasi-heading" className="font-display text-2xl text-dark md:text-3xl">
           Informasi demo
         </h2>
@@ -96,13 +96,13 @@ function ContactPage() {
         </div>
       </section>
 
-      <section aria-labelledby="faq-heading">
+      <section data-reveal aria-labelledby="faq-heading">
         <h2 id="faq-heading" className="font-display text-2xl text-dark md:text-3xl">
           Pertanyaan yang sering muncul
         </h2>
         <div className="mt-6 grid gap-3 md:grid-cols-2">
           {faqs.map(({ question, answer }) => (
-            <details key={question} className="group rounded-2xl bg-white p-5 shadow-sm">
+            <details data-reveal key={question} className="group rounded-2xl bg-white p-5 shadow-sm">
               <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-medium text-dark">
                 {question}
                 <ChevronDown
@@ -111,7 +111,7 @@ function ContactPage() {
                   aria-hidden="true"
                 />
               </summary>
-              <p className="mt-3 text-sm text-muted">{answer}</p>
+              <p className="mt-3 text-sm text-muted group-open:animate-slide-down">{answer}</p>
             </details>
           ))}
         </div>

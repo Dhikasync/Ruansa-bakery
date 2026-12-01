@@ -29,7 +29,7 @@ function AboutPage() {
 
   return (
     <div className="flex flex-col gap-14">
-      <section className="grid items-center gap-8 md:grid-cols-2">
+      <section data-reveal className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex flex-col gap-4">
           <p className="text-sm font-semibold text-brown">Cerita merek</p>
           <h1 className="font-display text-3xl text-dark md:text-4xl">Tentang Ruansa</h1>
@@ -53,41 +53,41 @@ function AboutPage() {
       </section>
 
       <ul className="grid gap-6 border-y border-border py-8 sm:grid-cols-3">
-        <li>
+        <li data-reveal>
           <p className="font-display text-3xl text-brown">{categoryCount}</p>
           <p className="mt-1 text-sm text-muted">Kategori sajian</p>
         </li>
-        <li>
+        <li data-reveal>
           <p className="font-display text-3xl text-brown">{products.length}</p>
           <p className="mt-1 text-sm text-muted">Produk di menu demo</p>
         </li>
-        <li>
+        <li data-reveal>
           <p className="font-display text-3xl text-brown">Setiap hari</p>
           <p className="mt-1 text-sm text-muted">Roti dipanggang segar</p>
         </li>
       </ul>
 
-      <section aria-labelledby="nilai-heading">
+      <section data-reveal aria-labelledby="nilai-heading">
         <h2 id="nilai-heading" className="font-display text-2xl text-dark md:text-3xl">
           Nilai kami
         </h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
-          <li className="rounded-2xl bg-white p-6 shadow-sm">
+          <li data-reveal className="rounded-2xl bg-white p-6 shadow-sm">
             <h3 className="font-semibold text-dark">Segar setiap hari</h3>
             <p className="mt-2 text-sm text-muted">Dipanggang hari ini, dinikmati hari ini.</p>
           </li>
-          <li className="rounded-2xl bg-white p-6 shadow-sm">
+          <li data-reveal className="rounded-2xl bg-white p-6 shadow-sm">
             <h3 className="font-semibold text-dark">Ramah untuk semua</h3>
             <p className="mt-2 text-sm text-muted">Pilihan sederhana yang mudah disukai banyak orang.</p>
           </li>
-          <li className="rounded-2xl bg-white p-6 shadow-sm">
+          <li data-reveal className="rounded-2xl bg-white p-6 shadow-sm">
             <h3 className="font-semibold text-dark">Jujur apa adanya</h3>
             <p className="mt-2 text-sm text-muted">Informasi jelas, tanpa janji yang berlebihan.</p>
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="proses-heading">
+      <section data-reveal aria-labelledby="proses-heading">
         <h2 id="proses-heading" className="font-display text-2xl text-dark md:text-3xl">
           Dari oven ke meja
         </h2>
@@ -104,7 +104,7 @@ function AboutPage() {
         </ol>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2" aria-label="Momen di Ruansa">
+      <section data-reveal className="grid gap-4 md:grid-cols-2" aria-label="Momen di Ruansa">
         <div className="grid gap-4">
           <img
             src="/images/croissant-butter.webp"
@@ -134,7 +134,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="flex flex-wrap items-center gap-4 rounded-3xl bg-brown p-8 md:p-12">
+      <section data-reveal className="flex flex-wrap items-center gap-4 rounded-3xl bg-brown p-8 md:p-12">
         <div className="flex-1">
           <h2 className="font-display text-2xl text-white md:text-3xl">Mau mulai dari mana?</h2>
           <p className="mt-2 text-sm text-cream">
