@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react'
+import { Info, Search } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import ProductGrid from '../components/products/ProductGrid'
 import Button from '../components/ui/Button'
@@ -16,15 +16,30 @@ function MenuPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const requested = searchParams.get('kategori')
   const activeCategory = categories.find((category) => category === requested) ?? null
-  const visibleProducts = activeCategory
-    ? products.filter((product) => product.category === activeCategory)
-    : products
+  const query = searchParams.get('cari') ?? ''
+  const normalizedQuery = query.trim().toLocaleLowerCase('id-ID')
+
+  const visibleProducts = products.filter((product) => {
+    const matchesCategory = activeCategory === null || product.category === activeCategory
+    const haystack = [product.name, product.description, CATEGORY_LABELS[product.category]]
+      .join(' ')
+      .toLocaleLowerCase('id-ID')
+    const matchesQuery = normalizedQuery === '' || haystack.includes(normalizedQuery)
+    return matchesCategory && matchesQuery
+  })
 
   const selectCategory = (category: Category | null) => {
     const next = new URLSearchParams(searchParams)
     if (category) next.set('kategori', category)
     else next.delete('kategori')
     setSearchParams(next)
+  }
+
+  const updateQuery = (value: string) => {
+    const next = new URLSearchParams(searchParams)
+    if (value) next.set('cari', value)
+    else next.delete('cari')
+    setSearchParams(next, { replace: true })
   }
 
   return (
@@ -57,6 +72,33 @@ function MenuPage() {
         <h2 id="daftar-menu-heading" className="sr-only">
           Daftar menu
         </h2>
+
+        <div className="mb-5 max-w-md">
+          <label htmlFor="menu-search" className="mb-1 block text-sm font-medium text-dark">
+            Cari produk
+          </label>
+          <div className="relative">
+            <Search
+              size={18}
+              className="absolute top-1/2 left-3 -translate-y-1/2 text-muted"
+              aria-hidden="true"
+            />
+            <input
+              id="menu-search"
+              type="search"
+              value={query}
+              onChange={(event) => updateQuery(event.target.value)}
+              placeholder="Cari roti, pastry, atau minuman..."
+              className="min-h-11 w-full rounded-lg border border-border-strong bg-white py-2 pr-3 pl-10 text-base"
+            />
+          </div>
+          {query && (
+            <Button variant="text" onClick={() => updateQuery('')} className="mt-1">
+              Hapus pencarian
+            </Button>
+          )}
+        </div>
+
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filter kategori">
           <Button
             variant={activeCategory === null ? 'primary' : 'secondary'}
@@ -79,15 +121,27 @@ function MenuPage() {
 
         <p className="mb-5 text-sm text-muted" aria-live="polite">
           Menampilkan {visibleProducts.length} dari {products.length} produk
-          {activeCategory ? ` di kategori ${CATEGORY_LABELS[activeCategory]}` : ''}.
+          {activeCategory ? ` di kategori ${CATEGORY_LABELS[activeCategory]}` : ''}
+          {query ? ` untuk pencarian "${query}"` : ''}.
         </p>
 
         {visibleProducts.length === 0 ? (
           <div className="flex flex-col items-start gap-4 rounded-2xl bg-white p-6">
-            <p className="text-muted">Belum ada produk di kategori ini.</p>
-            <Button variant="text" onClick={() => selectCategory(null)}>
-              Lihat semua
-            </Button>
+            <p className="text-muted">
+              {query
+                ? `Tidak ada produk yang cocok dengan "${query}".`
+                : 'Belum ada produk di kategori ini.'}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {query && (
+                <Button variant="text" onClick={() => updateQuery('')}>
+                  Hapus pencarian
+                </Button>
+              )}
+              <Button variant="text" onClick={() => selectCategory(null)}>
+                Lihat semua
+              </Button>
+            </div>
           </div>
         ) : (
           <ProductGrid products={visibleProducts} onAdd={(product) => addItem(product.id)} />

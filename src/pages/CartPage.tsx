@@ -9,24 +9,27 @@ import { usePageMeta } from '../lib/pageMeta'
 import { buildWhatsAppUrl } from '../lib/whatsapp'
 import type { OrderDetails } from '../types'
 
+type PendingRemove = {
+  productId: string
+  name: string
+}
+
 function CartPage() {
   usePageMeta('Keranjang — Ruansa', 'Periksa produk yang sudah kamu pilih.')
 
   const { items, removeItem, setQuantity, clearCart, count, subtotal } = useCart()
   const [details, setDetails] = useState<OrderDetails>({})
   const [orderPrepared, setOrderPrepared] = useState(false)
+  const [pendingRemove, setPendingRemove] = useState<PendingRemove | null>(null)
+  const [confirmClear, setConfirmClear] = useState(false)
   const productById = new Map(products.map((product) => [product.id, product]))
 
   const handleQuantity = (productId: string, name: string, next: number) => {
     if (next < 1) {
-      if (window.confirm(`Hapus ${name} dari keranjang?`)) removeItem(productId)
+      setPendingRemove({ productId, name })
       return
     }
     setQuantity(productId, next)
-  }
-
-  const handleClear = () => {
-    if (window.confirm('Kosongkan seluruh keranjang?')) clearCart()
   }
 
   const handleOrder = () => {
@@ -76,13 +79,38 @@ function CartPage() {
                   <p className="w-24 text-right font-semibold text-brown">
                     {formatRupiah(product.price * item.quantity)}
                   </p>
-                  <Button variant="text" onClick={() => removeItem(item.productId)}>
+                  <Button variant="text" onClick={() => setPendingRemove({ productId: item.productId, name: product.name })}>
                     Hapus
                   </Button>
                 </li>
               )
             })}
           </ul>
+
+          {pendingRemove && (
+            <div
+              role="group"
+              aria-label="Konfirmasi hapus produk"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-warning-bg p-4"
+            >
+              <p className="text-sm text-dark">
+                Hapus <strong className="font-semibold">{pendingRemove.name}</strong> dari keranjang?
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  onClick={() => {
+                    removeItem(pendingRemove.productId)
+                    setPendingRemove(null)
+                  }}
+                >
+                  Ya, hapus
+                </Button>
+                <Button variant="text" onClick={() => setPendingRemove(null)}>
+                  Batal
+                </Button>
+              </div>
+            </div>
+          )}
 
           <div className="grid gap-6 md:grid-cols-2">
             <div className="flex flex-col gap-4 rounded-2xl bg-white p-6">
@@ -129,9 +157,32 @@ function CartPage() {
                   setelah penjual membalas.
                 </p>
               )}
-              <Button variant="text" onClick={handleClear}>
+              <Button variant="text" onClick={() => setConfirmClear(true)}>
                 Kosongkan keranjang
               </Button>
+              {confirmClear && (
+                <div
+                  role="group"
+                  aria-label="Konfirmasi kosongkan keranjang"
+                  className="flex flex-col gap-3 rounded-xl bg-warning-bg p-4"
+                >
+                  <p className="text-sm text-dark">Kosongkan seluruh keranjang?</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      onClick={() => {
+                        clearCart()
+                        setConfirmClear(false)
+                        setPendingRemove(null)
+                      }}
+                    >
+                      Ya, kosongkan
+                    </Button>
+                    <Button variant="text" onClick={() => setConfirmClear(false)}>
+                      Batal
+                    </Button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </>
