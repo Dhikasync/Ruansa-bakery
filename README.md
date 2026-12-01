@@ -42,9 +42,12 @@ npm run lint    # oxlint
 npm run preview # preview hasil build
 ```
 
-Deploy statis ke Netlify: build command `npm run build`, publish directory
-`dist`. File `public/_redirects` menangani akses langsung ke rute seperti
-`/menu/croissant-butter`.
+Deploy statis: build command `npm run build`, publish directory `dist`.
+
+- **Netlify:** `public/_redirects` menangani akses langsung ke rute seperti
+  `/menu/croissant-butter`.
+- **Vercel:** `vercel.json` berisi rewrite `/(.*)` → `/index.html` supaya
+  deep link dan refresh pada rute SPA tidak 404.
 
 ## Stack
 
